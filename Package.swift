@@ -17,7 +17,10 @@ let package = Package(
     .target(name: "OrbitTrace", dependencies: ["COrbit"]),
     .executableTarget(
       name: "TraceBench", dependencies: ["OrbitTrace"],
-      resources: [.copy("Fixtures/FirstLight.json")]
+      resources: [
+        .copy("Fixtures/FirstLight.json"), .copy("Fixtures/HoldoutGP.json"),
+        .copy("Fixtures/HoldoutLines.json"),
+      ]
     ),
     .testTarget(
       name: "OrbitTraceTests", dependencies: ["OrbitTrace"],

@@ -38,6 +38,7 @@ import OrbitTrace
         }
       }
       let optical = passes.filter { !$0.spans.isEmpty }
+      var evidence = EvidenceBench()
       var n = 0
       var counts = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
       var costs = [Double]()
@@ -69,6 +70,14 @@ import OrbitTrace
         let missingAuto = TraceMatcher.search(hand, at: at, tolerance: 120, passes: out)
         let rev = TraceMatcher.search(
           hand.reversed(), at: at, tolerance: 120, passes: local, observed: 90)
+        if !extra {
+          // Simulate a separate start clock with errors cycling from −2 to +2 s.
+          // Neither the target ID nor the true midpoint is passed to the veto.
+          evidence.record(
+            target: fleet[p.arc.vehicle].id, full: timed, absent: disabled, reverse: rev,
+            mark: hand[0], start: t - half + n % 5 - 2,
+            audit: CommandLine.arguments.contains("--audit") ? "FirstLight" : nil)
+        }
         let flags = [
           auto.hits.first?.id == p.arc.vehicle, timed.hits.first?.id == p.arc.vehicle, timed.strong,
           timed.strong && timed.hits.first?.id != p.arc.vehicle,
@@ -86,6 +95,13 @@ import OrbitTrace
       print(
         "results auto,timed,strong,wrong,retained,ambiguous,missing raw,missing timed,missing strong,reversed strong,autoStrong,autoWrong",
         n, counts, "p95(ms)", costs.sorted()[n * 95 / 100])
+      if !extra {
+        print(
+          "evidence columns: lines, first, retained, strong, wrong, ambiguous, missing, checked, checkedWrong, checkedMissing, hidden, reversed"
+        )
+        evidence.report("FirstLight")
+      }
     }
+    if !extra { try HoldoutBench.run(excluding: Set(fleet.map(\.id))) }
   }
 }
