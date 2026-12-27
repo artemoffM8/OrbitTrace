@@ -6,6 +6,16 @@ Supply the observing site, approximate midpoint time and a sequence of azimuth a
 
 **Swift package for macOS 14+ · Offline · Swift and C++17**
 
+## Installation
+
+Add OrbitTrace to the `dependencies` array in your `Package.swift`.
+
+```swift
+.package(url: "https://github.com/artemoffM8/OrbitTrace.git", branch: "main")
+```
+
+Add `.product(name: "OrbitTrace", package: "OrbitTrace")` to your target’s dependencies, then `import OrbitTrace` in Swift.
+
 ## Try it
 
 Both `./check.sh` and `swift test` require the full **Xcode** app. The standalone Command Line Tools do not include XCTest. In Xcode, select your installed version under **Settings → Locations → Command Line Tools**.
