@@ -38,6 +38,7 @@ enum TraceLimits {
   static let ambiguousGap = 1.6  // Smaller gaps leave the top two candidates ambiguous.
 
   // Confidence is deliberately stricter than a single best match.
+  static let evidenceRadius = 0.0..<180.0  // A full sphere provides no directional evidence.
   static let strongGap = 2.2  // Required lead over the runner-up.
   static let strongDrift = 0.5  // Cap systematic displacement between parallel tracks.
   static let strongSpan = 20.0  // Shorter strokes lack directional evidence.
